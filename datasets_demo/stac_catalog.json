@@ -1,0 +1,48 @@
+{
+  "type": "Catalog",
+  "id": "deep-change-demo-stac",
+  "stac_version": "1.0.0",
+  "description": "Catálogo STAC estático de demonstração (5 cm a 2,0 m) para piloto gratuito no GitHub Pages.",
+  "demo_aois": [
+    {
+      "id": "aoi-urbano-bsb-vhr",
+      "title": "Expansão Urbana & Edificações (VHR 0.30 m RGB)",
+      "theme": "urbano",
+      "gsd_meters": 0.3,
+      "bands": 3,
+      "source_type": "wms_xyz_stream",
+      "periods": 12,
+      "center": [
+        -15.869,
+        -48.089
+      ]
+    },
+    {
+      "id": "aoi-ambiental-cerrado-hr",
+      "title": "Supressão Vegetal & APP (HR 1.50 m Multibanda + SR)",
+      "theme": "ambiental",
+      "gsd_meters": 1.5,
+      "bands": 4,
+      "is_super_resolution": true,
+      "source_type": "geotiff_cog",
+      "periods": 24,
+      "center": [
+        -15.72,
+        -47.92
+      ]
+    },
+    {
+      "id": "aoi-infra-corredor-drone",
+      "title": "Faixa de Domínio Rodoviária (Drone 0.08 m RGB)",
+      "theme": "infraestrutura",
+      "gsd_meters": 0.08,
+      "bands": 3,
+      "source_type": "drone_rgb",
+      "periods": 6,
+      "center": [
+        -15.815,
+        -48.02
+      ]
+    }
+  ]
+}
