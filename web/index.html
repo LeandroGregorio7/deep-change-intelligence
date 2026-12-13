@@ -3,31 +3,48 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Deep Change Intelligence v3.0 — Piloto GitHub</title>
+  <title>Deep Change Intelligence v3.0 — GeoAI Multitemporal</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
-
   <header class="topbar">
     <div class="brand">
-      <span class="brand-badge">v3.0 GITHUB</span>
-      <h1>Deep Change Intelligence</h1>
-      <span class="sub" data-i18n="subtitle">Piloto Gratuito GitHub • 5 cm–2,0 m • Até 30 Períodos</span>
+      <svg class="dci-logo-mark" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Deep Change Intelligence Logo">
+        <defs>
+          <linearGradient id="dciBg" x1="0" y1="0" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#0B2A42"/><stop offset="100%" stop-color="#061423"/>
+          </linearGradient>
+          <linearGradient id="dciCyan" x1="8" y1="8" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#00E5C3"/><stop offset="100%" stop-color="#0D9488"/>
+          </linearGradient>
+        </defs>
+        <rect x="1.5" y="1.5" width="41" height="41" rx="10" fill="url(#dciBg)" stroke="#1E4B6E" stroke-width="1.5"/>
+        <path d="M22 29L10 22.5L22 16L34 22.5L22 29Z" fill="#133B5C" stroke="#38BDF8" stroke-width="1.2" stroke-linejoin="round"/>
+        <path d="M22 23.5L10 17L22 10.5L34 17L22 23.5Z" fill="url(#dciCyan)" fill-opacity="0.22" stroke="#00E5C3" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M22 13.5L27.5 16.5L22 19.5L16.5 16.5L22 13.5Z" fill="#F59E0B" stroke="#FEF3C7" stroke-width="0.9"/>
+        <circle cx="32.5" cy="11.5" r="3.2" fill="#00E5C3"/>
+        <circle cx="32.5" cy="11.5" r="5.8" stroke="#00E5C3" stroke-opacity="0.45" stroke-width="1.1"/>
+      </svg>
+      <div class="brand-text">
+        <div class="brand-title-row">
+          <h1>DEEP <span class="accent">CHANGE</span> INTELLIGENCE</h1>
+          <span class="brand-badge">v3.0 GITHUB</span>
+        </div>
+        <span class="sub" data-i18n="subtitle">Inteligência GeoAI Multitemporal • 5 cm–2,0 m • Até 30 Períodos</span>
+      </div>
     </div>
     <div class="top-actions">
       <button class="top-btn" onclick="openModal('methodologyModal')" data-i18n="methodology">Metodologia</button>
-      <button class="top-btn" onclick="openModal('welcomeModal')" data-i18n="tutorial">Tutorial</button>
+      <button class="top-btn highlight" onclick="window.DCI_GALLERY.open()" data-i18n="tutorial">Tutorial Guiado</button>
       <button class="top-btn" id="langToggleBtn" onclick="window.DCI_I18N.toggle()">EN</button>
     </div>
   </header>
 
   <div class="workspace">
-    <!-- LEFT: INTERACTIVE MAP -->
     <div class="map-pane">
       <div id="map"></div>
-
-      <!-- Floating AOI Drawing Sub-Bar -->
       <div class="floating-draw-bar">
         <button class="draw-btn" data-mode="polygon" onclick="window.DCI_MAP.setDrawMode('polygon')" data-i18n="drawPoly">Polígono</button>
         <button class="draw-btn" data-mode="rectangle" onclick="window.DCI_MAP.setDrawMode('rectangle')" data-i18n="drawRect">Retângulo</button>
@@ -35,25 +52,19 @@
         <button class="draw-btn" data-mode="circle" onclick="window.DCI_MAP.setDrawMode('circle')" data-i18n="drawCirc">Círculo</button>
         <button class="draw-btn danger" onclick="window.DCI_MAP.clearAll()" data-i18n="drawClear">Limpar</button>
       </div>
-
-      <!-- Basemap & WMS Switcher -->
       <div class="basemap-bar">
         <button class="bm-btn active" data-bm="esri" onclick="window.DCI_MAP.setBasemap('esri')">Esri Satélite</button>
         <button class="bm-btn" data-bm="osm" onclick="window.DCI_MAP.setBasemap('osm')">OSM</button>
         <button class="bm-btn" data-bm="wms" onclick="window.DCI_MAP.setBasemap('wms')">WMS RGB</button>
       </div>
-
-      <!-- Dynamic Legend -->
       <div class="map-legend">
-        <div class="legend-title">Eventos do Grafo Temporal</div>
+        <div class="legend-title">GRAFO TEMPORAL • EVENTOS</div>
         <div class="legend-row"><span class="swatch" style="background:#DC2626"></span> Surgimento (0→1)</div>
-        <div class="legend-row"><span class="swatch" style="background:#D97706"></span> Expansão (1→1)</div>
-        <div class="legend-row"><span class="swatch" style="background:#2563EB"></span> Retração (1→1)</div>
-        <div class="legend-row"><span class="swatch" style="background:#7C3AED"></span> Split / Merge</div>
-        <div class="legend-row"><span class="swatch" style="background:#64748B"></span> Inconclusivo (QA)</div>
+        <div class="legend-row"><span class="swatch" style="background:#F59E0B"></span> Expansão (1→1)</div>
+        <div class="legend-row"><span class="swatch" style="background:#38BDF8"></span> Retração (1→1)</div>
+        <div class="legend-row"><span class="swatch" style="background:#A855F7"></span> Split / Merge</div>
+        <div class="legend-row"><span class="swatch" style="background:#94A3B8"></span> Inconclusivo (QA)</div>
       </div>
-
-      <!-- Bottom 30-Period Time-Slider + Swipe Curtain -->
       <div class="timeline-dock">
         <button id="playBtn" onclick="window.DCI_CORE.togglePlay()">▶ Play</button>
         <span class="timeline-label" id="timeLabel">Sem série ativa</span>
@@ -66,7 +77,6 @@
       </div>
     </div>
 
-    <!-- RIGHT: STEP-BY-STEP WORKFLOW PANEL -->
     <aside class="side-pane">
       <div class="tabs">
         <button class="tab-btn active" id="tabBtn-setup" onclick="switchTab('setup')" data-i18n="tabSetup">1. Dados &amp; Modelos</button>
@@ -74,17 +84,14 @@
         <button class="tab-btn" id="tabBtn-ai" onclick="switchTab('ai')" data-i18n="tabAI">3. Agente IA (BYOK)</button>
       </div>
 
-      <!-- TAB 1: SETUP -->
       <div class="tab-body active" id="tab-setup">
         <div class="section-card">
           <h3>Etapa 1 • AOI, Escala (5 cm–2,0 m) &amp; Canal <span class="pill" id="aoiStatusPill">Sem AOI</span></h3>
           <label class="field">Upload Vetor AOI (GeoJSON)</label>
           <input type="file" id="aoiFileInput" accept=".geojson,.json" style="font-size:11px;">
-
           <label class="field">Resolução Espacial (GSD): <strong id="gsdValLabel">30 cm</strong></label>
-          <input type="range" id="gsdInput" min="5" max="200" step="5" value="30" style="width:100%;accent-color:#0D6E6E;" oninput="window.DCI_CORE.updateScaleBadge()">
-          <div style="margin-top:3px;"><span class="pill" id="scaleBadge">Faixa B (25–80 cm • Satélite VHR)</span></div>
-
+          <input type="range" id="gsdInput" min="5" max="200" step="5" value="30" style="width:100%;accent-color:#00C2A8;" oninput="window.DCI_CORE.updateScaleBadge()">
+          <div style="margin-top:4px;"><span class="pill" id="scaleBadge">Faixa B (25–80 cm • Satélite VHR)</span></div>
           <div class="row-2">
             <div>
               <label class="field">Canal de Entrada</label>
@@ -99,7 +106,6 @@
               <input type="number" id="periodsInput" min="2" max="30" value="12">
             </div>
           </div>
-
           <div class="row-2">
             <div>
               <label class="field">Unidade Temporal</label>
@@ -114,7 +120,6 @@
               <label class="check-row"><input type="checkbox" id="srCheck"> Super-Resolução (Flag SR)</label>
             </div>
           </div>
-
           <div class="row-2" style="margin-top:4px;">
             <div>
               <label class="field">URL WMS (opcional)</label>
@@ -135,7 +140,6 @@
             <option value="ambiental">Ambiental &amp; Cobertura (Supressão, APP, Erosão)</option>
             <option value="infraestrutura">Infraestrutura &amp; Ativos Lineares (Faixa de Domínio)</option>
           </select>
-
           <label class="field">Rota de Modelos</label>
           <select id="modelRouteSelect">
             <option value="Rota A: GroundingDINO / YOLO-World + DOTA/COCO">Rota A — Bibliotecas Prontas &amp; Open-Vocab (COCO/DOTA)</option>
@@ -143,7 +147,6 @@
             <option value="Rota C: Modelo Próprio BYOM (ONNX/PyTorch)">Rota C — Modelo Próprio BYOM (model_manifest.json)</option>
           </select>
           <label class="check-row"><input type="checkbox" id="samCheck" checked> Ativar refinamento de contorno (SAM / FastSAM / SAM 2)</label>
-
           <label class="field">Worker Remoto Opcional (HF Space / Colab FastAPI)</label>
           <input type="text" id="hfEndpointInput" placeholder="Deixe vazio para rodar no navegador (R$ 0)">
         </div>
@@ -156,7 +159,6 @@
         </div>
       </div>
 
-      <!-- TAB 2: DASHBOARD, QA & EXPORTERS -->
       <div class="tab-body" id="tab-dash">
         <div class="kpi-grid">
           <div class="kpi"><div class="val" id="kpiTotal">0</div><div class="lbl">Eventos no Grafo</div></div>
@@ -164,12 +166,10 @@
           <div class="kpi"><div class="val" id="kpiRate">0 m²/mês</div><div class="lbl">Taxa Média (Δt)</div></div>
           <div class="kpi amber"><div class="val" id="kpiQA">0</div><div class="lbl">Pendentes / Inconclusivo QA</div></div>
         </div>
-
         <div class="section-card">
           <h3>Evolução de Δ Área por Evento (Normalizado Δt)</h3>
-          <svg id="rateChart" viewBox="0 0 368 94" width="100%" style="display:block;background:#fff;border:1px solid #E2E8F0;border-radius:4px;"></svg>
+          <svg id="rateChart" viewBox="0 0 368 94" width="100%" style="display:block;background:#fff;border:1px solid #E2E8F0;border-radius:6px;"></svg>
         </div>
-
         <div class="section-card">
           <h3>Exportadores Client-Side (Modos de Saída)</h3>
           <div class="btn-grid">
@@ -180,14 +180,12 @@
           </div>
           <button class="btn-sec" style="width:100%;margin-top:6px;" onclick="window.DCI_EXPORT.exportAuditJSON()">Baixar Trilha de Auditoria (audit_log.json)</button>
         </div>
-
         <div class="section-card">
           <h3>Fila de Revisão Humana (QA)</h3>
           <div id="qaList"><p style="font-size:11.5px;color:#64748B;">Execute uma análise na Aba 1 para popular o Grafo Temporal e a fila de QA.</p></div>
         </div>
       </div>
 
-      <!-- TAB 3: AI AGENT COPILOT -->
       <div class="tab-body" id="tab-ai">
         <div class="section-card">
           <h3>Agente IA Copiloto (BYOK • Zero Servidor Pago)</h3>
@@ -202,40 +200,64 @@
             </div>
             <div>
               <label class="field">Sua Chave API (BYOK)</label>
-              <input type="password" id="aiKeyInput" placeholder="Opcional (fica só no browser)">
+              <input type="password" id="aiKeyInput" placeholder="AIza... (fica só no navegador)">
             </div>
           </div>
         </div>
-
         <div class="chip-row">
           <button class="chip" onclick="window.DCI_AI.ask('Sugira a configuração ideal de temática e modelo')">1. Configurar Alvo</button>
           <button class="chip" onclick="window.DCI_AI.ask('Audite a qualidade dos dados RGB e resolução')">2. Auditar Dados</button>
           <button class="chip" onclick="window.DCI_AI.ask('Gere uma síntese executiva dos eventos auditados')">3. Síntese Executiva</button>
         </div>
-
         <div class="chat-box" id="aiChatBox">
           <div class="msg ai">Olá! Sou o <b>Agente IA Copiloto</b> do Deep Change v3.0. Posso ajudar a configurar a temática/biblioteca, auditar os limites RGB vs. espectral e redigir sínteses lendo exclusivamente o Grafo Temporal auditado.</div>
         </div>
-
         <div style="display:flex;gap:6px;">
           <input type="text" id="aiPromptInput" placeholder="Pergunte sobre a série temporal ou configuração..." onkeydown="if(event.key==='Enter')window.DCI_AI.ask()">
-          <button class="btn-sec" style="background:#0F2C4C;color:#fff;" onclick="window.DCI_AI.ask()">Enviar</button>
+          <button class="btn-sec" style="background:#0A1E33;color:#00E5C3;border-color:#0A1E33;" onclick="window.DCI_AI.ask()">Enviar</button>
         </div>
       </div>
     </aside>
   </div>
 
-  <!-- WELCOME TUTORIAL MODAL -->
+  <!-- ANIMATED BILINGUAL GALLERY TUTORIAL MODAL -->
   <div class="modal-backdrop open" id="welcomeModal">
-    <div class="modal-box">
-      <h2 data-i18n="welcomeTitle">Bem-vindo ao Deep Change Intelligence v3.0</h2>
-      <p data-i18n="welcomeDesc">Plataforma GeoAI multitemporal pronta para GitHub Pages (R$ 0/mês). Comece desenhando uma AOI no mapa limpo à esquerda (ou carregue GeoJSON/KML), selecione a faixa de resolução (5 cm–2,0 m), o motor de modelos e clique em Executar.</p>
-      <ul>
-        <li><b>Desenho de AOI:</b> use a barra flutuante no topo do mapa (Polígono, Retângulo, Quadrado, Círculo) — o cursor vira lápis e trava o arrasto automaticamente.</li>
-        <li><b>RGB 3 Bandas &amp; WMS:</b> alterne entre Esri, OSM ou conecte seu próprio serviço WMS/XYZ RGB.</li>
-        <li><b>Agente IA BYOK:</b> use o modo offline determinístico ou conecte sua chave gratuita Gemini/Groq na Aba 3.</li>
-      </ul>
-      <button class="btn-primary" onclick="closeModal('welcomeModal')" data-i18n="welcomeStart">Começar no Mapa Limpo</button>
+    <div class="gallery-modal">
+      <div class="gallery-top">
+        <div class="gallery-brand">
+          <svg class="dci-logo-mark" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="1.5" y="1.5" width="41" height="41" rx="10" fill="#071626" stroke="#00E5C3" stroke-width="1.5"/>
+            <path d="M22 29L10 22.5L22 16L34 22.5L22 29Z" fill="#133B5C" stroke="#38BDF8" stroke-width="1.2"/>
+            <path d="M22 23.5L10 17L22 10.5L34 17L22 23.5Z" fill="#00E5C3" fill-opacity="0.22" stroke="#00E5C3" stroke-width="1.6"/>
+            <path d="M22 13.5L27.5 16.5L22 19.5L16.5 16.5L22 13.5Z" fill="#F59E0B"/>
+          </svg>
+          <div>
+            <h2>DEEP CHANGE INTELLIGENCE</h2>
+            <span data-i18n="galSub">Guia Interativo Rápido • Use as setas ← →</span>
+          </div>
+        </div>
+        <div class="gallery-top-right">
+          <button class="lang-pill-btn" id="galleryLangBtn" onclick="window.DCI_I18N.toggle()">🌐 English</button>
+          <button class="close-x" onclick="closeModal('welcomeModal')" aria-label="Fechar">×</button>
+        </div>
+      </div>
+      <div class="gallery-stage">
+        <button class="gallery-arrow prev" onclick="window.DCI_GALLERY.step(-1)" aria-label="Anterior">‹</button>
+        <div id="galleryVisualSlot" style="width:100%;display:flex;justify-content:center;"></div>
+        <button class="gallery-arrow next" onclick="window.DCI_GALLERY.step(1)" aria-label="Próximo">›</button>
+      </div>
+      <div class="gallery-content">
+        <span class="step-kicker" id="galleryKicker">ETAPA 1 DE 5</span>
+        <h3 id="galleryTitle">Desenhe no Mapa Limpo ou Carregue seu Vetor</h3>
+        <p id="galleryDesc"></p>
+      </div>
+      <div class="gallery-footer">
+        <div class="dots" id="galleryDots"></div>
+        <div class="gallery-cta-group">
+          <button class="btn-ghost" onclick="closeModal('welcomeModal')" data-i18n="galSkip">Pular</button>
+          <button class="btn-gallery-next" id="galleryNextBtn" onclick="window.DCI_GALLERY.nextOrFinish()">Próxima Etapa →</button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -255,37 +277,39 @@
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="js/i18n.js"></script>
+  <script src="js/tutorial_gallery.js"></script>
   <script src="js/map_engine.js"></script>
   <script src="js/temporal_client.js"></script>
   <script src="js/ai_agent.js"></script>
   <script src="js/exporters.js"></script>
   <script>
-window.switchTab = function(name) {
-  ["setup", "dash", "ai"].forEach(t => {
-    document.getElementById("tab-" + t).classList.toggle("active", t === name);
-    document.getElementById("tabBtn-" + t).classList.toggle("active", t === name);
-  });
-};
-window.openModal = id => document.getElementById(id).classList.add("open");
-window.closeModal = id => document.getElementById(id).classList.remove("open");
+    window.switchTab = function(name) {
+      ["setup", "dash", "ai"].forEach(t => {
+        document.getElementById("tab-" + t).classList.toggle("active", t === name);
+        document.getElementById("tabBtn-" + t).classList.toggle("active", t === name);
+      });
+    };
+    window.openModal = id => document.getElementById(id).classList.add("open");
+    window.closeModal = id => document.getElementById(id).classList.remove("open");
 
-document.addEventListener("DOMContentLoaded", () => {
-  window.DCI_MAP.init();
-  window.DCI_CORE.updateScaleBadge();
-  const fileIn = document.getElementById("aoiFileInput");
-  if (fileIn) {
-    fileIn.addEventListener("change", e => {
-      const f = e.target.files[0];
-      if (!f) return;
-      const reader = new FileReader();
-      reader.onload = ev => {
-        try { window.DCI_MAP.loadGeoJSON(JSON.parse(ev.target.result)); }
-        catch (_) { window.DCI_CORE.log("[Erro] Arquivo GeoJSON inválido."); }
-      };
-      reader.readAsText(f);
+    document.addEventListener("DOMContentLoaded", () => {
+      window.DCI_MAP.init();
+      window.DCI_CORE.updateScaleBadge();
+      window.DCI_GALLERY.render();
+      const fileIn = document.getElementById("aoiFileInput");
+      if (fileIn) {
+        fileIn.addEventListener("change", e => {
+          const f = e.target.files[0];
+          if (!f) return;
+          const reader = new FileReader();
+          reader.onload = ev => {
+            try { window.DCI_MAP.loadGeoJSON(JSON.parse(ev.target.result)); }
+            catch (_) { window.DCI_CORE.log("[Erro] Arquivo GeoJSON inválido."); }
+          };
+          reader.readAsText(f);
+        });
+      }
     });
-  }
-});
-</script>
+  </script>
 </body>
 </html>
