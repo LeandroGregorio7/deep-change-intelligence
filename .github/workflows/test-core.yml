@@ -17,4 +17,4 @@ jobs:
       - name: Install pytest
         run: pip install pytest
       - name: Run unit tests
-        run: pytest -v tests/
+        run: python -m pytest -v tests/
