@@ -7,7 +7,7 @@ from typing import Dict, List, Optional
 
 
 class ScaleBand(str, Enum):
-    FAIXA_A_DRONE = "Faixa A (5-25 cm: Drone/Ortofoto)"
+    FAIXA_A_DRONE = "Faixa A (2-25 cm: Drone RTK/Ortofoto)"
     FAIXA_B_VHR = "Faixa B (25-80 cm: Satélite VHR)"
     FAIXA_C_HR_SR = "Faixa C (0.8-2.0 m: Satélite HR / Super-Resolução)"
 
@@ -42,9 +42,9 @@ class SceneMetadata:
 
 def classify_scale_band(gsd_meters: float) -> Dict[str, object]:
     """Classify GSD (0.05 m to 2.0 m) into operational scale band, tile size, overlap, and MMU."""
-    if not (0.05 <= gsd_meters <= 2.0):
+    if not (0.02 <= gsd_meters <= 2.0):
         raise ValueError(
-            f"GSD {gsd_meters} m fora da faixa suportada (0.05 m a 2.0 m)."
+            f"GSD {gsd_meters} m fora da faixa suportada (0.02 m a 2.0 m)."
         )
     if gsd_meters <= 0.25:
         return {

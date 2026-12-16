@@ -1,14 +1,15 @@
-// Bilingual PT-BR / EN dictionary (synchronized across UI and Animated Gallery Tutorial)
+// Bilingual PT-BR / EN dictionary
 window.DCI_I18N = {
   lang: "pt",
   dict: {
     pt: {
-      subtitle: "Inteligência GeoAI Multitemporal • 5 cm–2,0 m • Até 30 Períodos",
+      subtitle: "Inteligência GeoAI Multitemporal • 2 cm–2,0 m • BYOC & Prognóstico",
       methodology: "Metodologia",
       tutorial: "Tutorial Guiado",
-      tabSetup: "1. Dados & Modelos",
-      tabDash: "2. Painel, QA & Saídas",
-      tabAI: "3. Agente IA (BYOK)",
+      tabSetup: "1. Imagens",
+      tabByoc: "2. BYOC & Markov",
+      tabDash: "3. QA & Saídas",
+      tabAI: "4. Copiloto IA",
       runBtn: "Executar Análise Multitemporal",
       drawPoly: "Polígono", drawRect: "Retângulo", drawSq: "Quadrado", drawCirc: "Círculo", drawClear: "Limpar",
       galSub: "Guia Interativo Rápido • Use as setas ← →",
@@ -17,12 +18,13 @@ window.DCI_I18N = {
       galFinish: "Começar no Mapa Limpo ✓"
     },
     en: {
-      subtitle: "Multi-Temporal GeoAI Intelligence • 5 cm–2.0 m • Up to 30 Periods",
+      subtitle: "Multi-Temporal GeoAI Intelligence • 2 cm–2.0 m • BYOC & Forecast",
       methodology: "Methodology",
       tutorial: "Guided Tour",
-      tabSetup: "1. Data & Models",
-      tabDash: "2. Dashboard, QA & Export",
-      tabAI: "3. AI Agent (BYOK)",
+      tabSetup: "1. Imagery",
+      tabByoc: "2. BYOC & Markov",
+      tabDash: "3. QA & Export",
+      tabAI: "4. AI Copilot",
       runBtn: "Run Multi-Temporal Analysis",
       drawPoly: "Polygon", drawRect: "Rectangle", drawSq: "Square", drawCirc: "Circle", drawClear: "Clear",
       galSub: "Interactive Quick Tour • Use arrows ← →",
@@ -37,10 +39,9 @@ window.DCI_I18N = {
       const k = el.getAttribute("data-i18n");
       if (t[k]) el.textContent = t[k];
     });
-    const label = this.lang === "pt" ? "EN" : "PT-BR";
     const btn1 = document.getElementById("langToggleBtn");
     const btn2 = document.getElementById("galleryLangBtn");
-    if (btn1) btn1.textContent = label;
+    if (btn1) btn1.textContent = this.lang === "pt" ? "EN" : "PT-BR";
     if (btn2) btn2.textContent = this.lang === "pt" ? "🌐 English" : "🌐 Português";
     if (window.DCI_GALLERY) window.DCI_GALLERY.render();
   },

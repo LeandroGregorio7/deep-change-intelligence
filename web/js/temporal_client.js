@@ -18,7 +18,7 @@ window.DCI_CORE = (function() {
   }
 
   function classifyScale(gsdCm) {
-    if (gsdCm <= 25) return { label: "Faixa A (5–25 cm • Drone/Ortofoto)", tile: 1024, overlap: "20%", mmu: "4 m²" };
+    if (gsdCm <= 25) return { label: "Faixa A (2–25 cm • Drone RTK/Ortofoto)", tile: 1024, overlap: "20%", mmu: "4 m²" };
     if (gsdCm <= 80) return { label: "Faixa B (25–80 cm • Satélite VHR)", tile: 1024, overlap: "18%", mmu: "15 m²" };
     return { label: "Faixa C (0,8–2,0 m • HR / Super-Resolução)", tile: 512, overlap: "15%", mmu: "60 m²" };
   }

@@ -12,7 +12,7 @@ def test_scale_pyramid_5cm_to_2m():
     assert classify_scale_band(0.50)["band"] == ScaleBand.FAIXA_B_VHR
     assert classify_scale_band(2.00)["band"] == ScaleBand.FAIXA_C_HR_SR
     with pytest.raises(ValueError):
-        classify_scale_band(0.02)
+        classify_scale_band(0.01)
     with pytest.raises(ValueError):
         classify_scale_band(5.0)
 
@@ -82,3 +82,34 @@ def test_incremental_temporal_graph_events_and_diagnostics():
     diag = run_thematic_diagnostics(graph, theme="urbano")
     assert diag["periods_analyzed"] == 3
     assert diag["requires_human_qa_count"] == 1
+
+
+def test_byoc_4cm_drone_markov():
+    from core.byoc_analytics import analyze_classified_series
+
+    # 4 cm RTK drone passes scale pyramid
+    assert classify_scale_band(0.04)["band"] == ScaleBand.FAIXA_A_DRONE
+
+    yearly = {
+        2021: {
+            "type": "FeatureCollection",
+            "features": [
+                {"type": "Feature", "properties": {"classe": "Vegetacao", "area_m2": 60000}, "geometry": {}},
+                {"type": "Feature", "properties": {"classe": "Edificacao", "area_m2": 25000}, "geometry": {}},
+                {"type": "Feature", "properties": {"classe": "Solo Exposto", "area_m2": 15000}, "geometry": {}},
+            ],
+        },
+        2025: {
+            "type": "FeatureCollection",
+            "features": [
+                {"type": "Feature", "properties": {"classe": "Vegetacao", "area_m2": 48000}, "geometry": {}},
+                {"type": "Feature", "properties": {"classe": "Edificacao", "area_m2": 34000}, "geometry": {}},
+                {"type": "Feature", "properties": {"classe": "Solo Exposto", "area_m2": 18000}, "geometry": {}},
+            ],
+        },
+    }
+    bundle = analyze_classified_series(yearly, class_field="classe", gsd_meters=0.04)
+    assert bundle["gsd_meters"] == 0.04
+    assert bundle["class_summary"]["Edificacao"]["delta_m2"] == 9000.0
+    assert "+5y" in bundle["markov_prognosis"]["projections_m2"]
+    assert bundle["markov_prognosis"]["projections_m2"]["+5y"]["Edificacao"] > 34000.0
