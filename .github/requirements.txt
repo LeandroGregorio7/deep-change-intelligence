@@ -1,3 +1,0 @@
-# Dependências opcionais para processamento raster/vetorial completo
-# O núcleo metodológico roda em Python padrão (stdlib) para testes leves em CI gratuito.
-pytest>=8.0
